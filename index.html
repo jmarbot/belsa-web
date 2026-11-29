@@ -720,6 +720,14 @@ summary::after{flex:0 0 22px;text-align:center;line-height:1}
   img.par{translate:none}.js .h-sec.wsplit:not(.in) .w>span{transform:none}
   .seal-ring,.brands-track{animation:none}
 }
+
+/* Antes y después: caso real en dos fotos */
+.ba-pair{margin:0}
+.ba-pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1vw,12px)}
+.ba-shot{position:relative;aspect-ratio:1/1;border-radius:4px;overflow:hidden;background:#2a2622}
+.ba-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ba-lab{position:absolute;top:14px;left:14px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--ink);background:rgba(247,241,232,.9);padding:6px 11px;border-radius:999px}
+.ba-pair figcaption{margin-top:14px;font-size:12.5px;line-height:1.6;color:rgba(238,226,211,.75)}
 </style>
 </head>
 <body>
@@ -971,11 +979,15 @@ summary::after{flex:0 0 22px;text-align:center;line-height:1}
   <div class="wrap">
     <div class="sec-head rv">
       <div><span class="eyebrow">Antes y después</span><h2 class="h-sec" id="h-ba">Resultados <em>reales</em>, sin simulaciones</h2></div>
-      <p class="lead">Estamos preparando casos reales de pacientes de BELSA. Solo los publicaremos con su autorización por escrito.</p>
+      <p class="lead">Casos de pacientes de BELSA, publicados con su autorización por escrito. Empezamos por la voluminización de labios con ácido hialurónico.</p>
     </div>
     <div class="ba-grid">
-      <div class="ba-ph imr"><img class="par" src="assets/images/metodo/valorar-800.webp" srcset="assets/images/metodo/valorar-480.webp 480w, assets/images/metodo/valorar-800.webp 800w, assets/images/metodo/valorar-1200.webp 1200w" sizes="(max-width:900px) 92vw, 60vw" width="1200" height="1800" alt="Profesional de BELSA valorando el rostro de una paciente" loading="lazy" decoding="async"><div class="ba-ov"><span class="eyebrow">Casos reales · en preparación</span><p>Cada caso, documentado con la <em>misma luz</em> y el permiso de la paciente.</p></div></div>
+      <figure class="ba-pair">
+        <div class="ba-pair-grid"><div class="ba-shot"><img src="assets/images/antes-despues/labios-acido-hialuronico-antes-800.webp" srcset="assets/images/antes-despues/labios-acido-hialuronico-antes-480.webp 480w, assets/images/antes-despues/labios-acido-hialuronico-antes-800.webp 800w, assets/images/antes-despues/labios-acido-hialuronico-antes-1200.webp 1200w" sizes="(max-width:900px) 46vw, 30vw" width="800" height="800" alt="Labios antes de la voluminización con ácido hialurónico en BELSA, Sant Cugat del Vallès: paciente real, vista frontal" loading="lazy" decoding="async"><span class="ba-lab">Antes</span></div><div class="ba-shot"><img src="assets/images/antes-despues/labios-acido-hialuronico-despues-800.webp" srcset="assets/images/antes-despues/labios-acido-hialuronico-despues-480.webp 480w, assets/images/antes-despues/labios-acido-hialuronico-despues-800.webp 800w, assets/images/antes-despues/labios-acido-hialuronico-despues-1200.webp 1200w" sizes="(max-width:900px) 46vw, 30vw" width="800" height="800" alt="Labios después de la voluminización con ácido hialurónico en BELSA, Sant Cugat del Vallès: misma paciente, vista frontal" loading="lazy" decoding="async"><span class="ba-lab">Después</span></div></div>
+        <figcaption>Voluminización de labios con ácido hialurónico · Paciente de BELSA · Fotografías originales, solo recortadas y orientadas.</figcaption>
+      </figure>
       <aside class="case rv">
+        <dl><dt>Tratamiento</dt><dd><a href="voluminizacion-de-labios.html" style="color:inherit">Voluminización de labios</a></dd><dt>Técnica</dt><dd>Ácido hialurónico</dd><dt>Indicación</dt><dd>Valoración médica previa</dd></dl>
         <p class="notice">Solo publicaremos fotografías originales de la misma persona, con su autorización por escrito y sin retoque anatómico. Cada resultado es individual y no garantiza el mismo efecto en otra persona.</p>
         <a class="btn btn-ghost" href="#reserva" style="color:var(--ivory);border-color:var(--stone)">Valorar mi caso <span class="arr"></span></a>
       </aside>

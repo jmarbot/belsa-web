@@ -360,3 +360,11 @@ img.par{will-change:translate;translate:0 var(--py,0px)}
 .lpg-rev blockquote{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(28px,3.2vw,44px);line-height:1.18;color:var(--ink)}
 .lpg-rev em{font-style:italic;color:var(--champ-ink)}
 .lpg-rev figcaption{font-size:13px;color:var(--muted);letter-spacing:.04em}
+
+/* Antes y después: caso real en dos fotos */
+.ba-pair{margin:0}
+.ba-pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1vw,12px)}
+.ba-shot{position:relative;aspect-ratio:1/1;border-radius:4px;overflow:hidden;background:#2a2622}
+.ba-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ba-lab{position:absolute;top:14px;left:14px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--ink);background:rgba(247,241,232,.9);padding:6px 11px;border-radius:999px}
+.ba-pair figcaption{margin-top:14px;font-size:12.5px;line-height:1.6;color:rgba(238,226,211,.75)}
