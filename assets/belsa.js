@@ -97,3 +97,17 @@
     addEventListener('scroll', onScroll, {passive:true}); onScroll();
   });
 })();
+
+/* Antes y después: comparador deslizable */
+(function(){
+  [].forEach.call(document.querySelectorAll('.ba-cmp'), function(c){
+    var r = c.querySelector('input'), drag = false;
+    function set(v){ v = Math.max(0, Math.min(100, v)); c.style.setProperty('--x', v + '%'); if (r) r.value = Math.round(v); }
+    function fromE(e){ var b = c.getBoundingClientRect(); return (e.clientX - b.left) / b.width * 100; }
+    c.addEventListener('pointerdown', function(e){ drag = true; set(fromE(e)); if (e.pointerType !== 'mouse') { try{ c.setPointerCapture(e.pointerId); }catch(_){} } });
+    c.addEventListener('pointermove', function(e){ if (drag || e.pointerType === 'mouse') set(fromE(e)); });
+    c.addEventListener('pointerup', function(){ drag = false; });
+    c.addEventListener('pointercancel', function(){ drag = false; });
+    if (r) r.addEventListener('input', function(){ set(+r.value); });
+  });
+})();

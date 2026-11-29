@@ -721,13 +721,21 @@ summary::after{flex:0 0 22px;text-align:center;line-height:1}
   .seal-ring,.brands-track{animation:none}
 }
 
-/* Antes y después: caso real en dos fotos */
+/* Antes y después: comparador deslizable (ratón, dedo o teclado) */
 .ba-pair{margin:0}
-.ba-pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1vw,12px)}
-.ba-shot{position:relative;aspect-ratio:1/1;border-radius:4px;overflow:hidden;background:#2a2622}
-.ba-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.ba-lab{position:absolute;top:14px;left:14px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--ink);background:rgba(247,241,232,.9);padding:6px 11px;border-radius:999px}
-.ba-pair figcaption{margin-top:14px;font-size:12.5px;line-height:1.6;color:rgba(238,226,211,.75)}
+.ba-cmp{position:relative;aspect-ratio:1/1;max-width:640px;border-radius:4px;overflow:hidden;--x:50%;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#2a2622}
+.ba-cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+.ba-cmp .ba-before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba-cmp .ba-bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--champ);pointer-events:none}
+.ba-cmp .ba-knob{position:absolute;top:50%;left:var(--x);width:48px;height:48px;border-radius:50%;transform:translate(-50%,-50%);background:var(--champ);box-shadow:0 8px 24px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;gap:7px;pointer-events:none}
+.ba-cmp .ba-knob::before,.ba-cmp .ba-knob::after{content:"";border-top:5px solid transparent;border-bottom:5px solid transparent}
+.ba-cmp .ba-knob::before{border-right:6px solid var(--ink)}
+.ba-cmp .ba-knob::after{border-left:6px solid var(--ink)}
+.ba-cmp .ba-lab{position:absolute;bottom:16px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--ivory);background:rgba(22,22,22,.78);padding:7px 11px;border-radius:3px;pointer-events:none}
+.ba-cmp .ba-lab.l{left:16px}.ba-cmp .ba-lab.r{right:16px}
+.ba-cmp input{position:absolute;left:0;right:0;bottom:0;width:100%;height:1px;margin:0;opacity:0;pointer-events:none}
+.ba-cmp:focus-within{outline:2px solid var(--champ);outline-offset:3px}
+.ba-pair figcaption{margin-top:14px;font-size:12.5px;line-height:1.6;color:rgba(238,226,211,.75);max-width:640px}
 </style>
 </head>
 <body>
@@ -983,7 +991,7 @@ summary::after{flex:0 0 22px;text-align:center;line-height:1}
     </div>
     <div class="ba-grid">
       <figure class="ba-pair">
-        <div class="ba-pair-grid"><div class="ba-shot"><img src="assets/images/antes-despues/labios-acido-hialuronico-antes-800.webp" srcset="assets/images/antes-despues/labios-acido-hialuronico-antes-480.webp 480w, assets/images/antes-despues/labios-acido-hialuronico-antes-800.webp 800w, assets/images/antes-despues/labios-acido-hialuronico-antes-1200.webp 1200w" sizes="(max-width:900px) 46vw, 30vw" width="800" height="800" alt="Labios antes de la voluminización con ácido hialurónico en BELSA, Sant Cugat del Vallès: paciente real, vista frontal" loading="lazy" decoding="async"><span class="ba-lab">Antes</span></div><div class="ba-shot"><img src="assets/images/antes-despues/labios-acido-hialuronico-despues-800.webp" srcset="assets/images/antes-despues/labios-acido-hialuronico-despues-480.webp 480w, assets/images/antes-despues/labios-acido-hialuronico-despues-800.webp 800w, assets/images/antes-despues/labios-acido-hialuronico-despues-1200.webp 1200w" sizes="(max-width:900px) 46vw, 30vw" width="800" height="800" alt="Labios después de la voluminización con ácido hialurónico en BELSA, Sant Cugat del Vallès: misma paciente, vista frontal" loading="lazy" decoding="async"><span class="ba-lab">Después</span></div></div>
+        <div class="ba-cmp"><img class="ba-after" src="assets/images/antes-despues/labios-acido-hialuronico-despues-800.webp" srcset="assets/images/antes-despues/labios-acido-hialuronico-despues-480.webp 480w, assets/images/antes-despues/labios-acido-hialuronico-despues-800.webp 800w, assets/images/antes-despues/labios-acido-hialuronico-despues-1200.webp 1200w" sizes="(max-width:900px) 46vw, 30vw" width="800" height="800" alt="Labios después de la voluminización con ácido hialurónico en BELSA, Sant Cugat del Vallès: misma paciente, vista frontal" loading="lazy" decoding="async"><img class="ba-before" src="assets/images/antes-despues/labios-acido-hialuronico-antes-800.webp" srcset="assets/images/antes-despues/labios-acido-hialuronico-antes-480.webp 480w, assets/images/antes-despues/labios-acido-hialuronico-antes-800.webp 800w, assets/images/antes-despues/labios-acido-hialuronico-antes-1200.webp 1200w" sizes="(max-width:900px) 46vw, 30vw" width="800" height="800" alt="Labios antes de la voluminización con ácido hialurónico en BELSA, Sant Cugat del Vallès: paciente real, vista frontal" loading="lazy" decoding="async"><span class="ba-bar" aria-hidden="true"></span><span class="ba-knob" aria-hidden="true"></span><span class="ba-lab l">Antes</span><span class="ba-lab r">Después</span><input type="range" min="0" max="100" value="50" aria-label="Desliza para comparar el antes y el después de los labios"></div>
         <figcaption>Voluminización de labios con ácido hialurónico · Paciente de BELSA · Fotografías originales, solo recortadas y orientadas.</figcaption>
       </figure>
       <aside class="case rv">
@@ -1288,4 +1296,19 @@ summary::after{flex:0 0 22px;text-align:center;line-height:1}
 })();
 </script>
 
+<script>
+/* Antes y después: comparador deslizable */
+(function(){
+  [].forEach.call(document.querySelectorAll('.ba-cmp'), function(c){
+    var r = c.querySelector('input'), drag = false;
+    function set(v){ v = Math.max(0, Math.min(100, v)); c.style.setProperty('--x', v + '%'); if (r) r.value = Math.round(v); }
+    function fromE(e){ var b = c.getBoundingClientRect(); return (e.clientX - b.left) / b.width * 100; }
+    c.addEventListener('pointerdown', function(e){ drag = true; set(fromE(e)); if (e.pointerType !== 'mouse') { try{ c.setPointerCapture(e.pointerId); }catch(_){} } });
+    c.addEventListener('pointermove', function(e){ if (drag || e.pointerType === 'mouse') set(fromE(e)); });
+    c.addEventListener('pointerup', function(){ drag = false; });
+    c.addEventListener('pointercancel', function(){ drag = false; });
+    if (r) r.addEventListener('input', function(){ set(+r.value); });
+  });
+})();
+</script>
 </body></html>
