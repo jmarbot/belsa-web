@@ -69,6 +69,15 @@
     '.tmp-findeano .tmp-sky i{border-radius:1px;background:linear-gradient(135deg,#E6CF9C,#C4A46C 60%,#8A6C38)}' +
     '.tmp-reyes .tmp-sky i{background:#C4A46C;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}' +
     '@keyframes tmpFall{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}10%{opacity:var(--o,.7)}85%{opacity:var(--o,.7)}100%{transform:translate3d(var(--dx,20px),105vh,0) rotate(var(--r,180deg));opacity:0}}' +
+    /* Navidad: gorro en el logo y trineo */
+    '.tmp-navidad .hdr .logo{position:relative}' +
+    '.tmp-hat{position:absolute;left:-9px;top:-11px;width:30px;height:26px;transform:rotate(-20deg);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}' +
+    '.tmp-sleigh{position:fixed;left:0;top:calc(var(--hdr,72px) + 70px);width:230px;height:64px;pointer-events:none;z-index:46;color:#8A6C38;transform:translateX(-260px);animation:tmpSleigh 48s linear 3s infinite}' +
+    '.tmp-sleigh svg{width:100%;height:100%;overflow:visible}' +
+    '.tmp-sleigh .tmp-legs{animation:tmpGallop .5s ease-in-out infinite alternate;transform-origin:center}' +
+    '@keyframes tmpSleigh{0%{transform:translate(-260px,0)}6%{transform:translate(calc(25vw - 115px),-14px)}12%{transform:translate(calc(50vw - 115px),6px)}18%{transform:translate(calc(75vw - 115px),-18px)}24%{transform:translate(calc(100vw + 20px),-30px)}100%{transform:translate(calc(100vw + 20px),-30px)}}' +
+    '@keyframes tmpGallop{from{transform:skewX(-6deg)}to{transform:skewX(8deg)}}' +
+    '@media(max-width:700px){.tmp-sleigh{width:150px;height:42px;top:calc(var(--hdr,72px) + 40px);animation-duration:40s}.tmp-hat{left:-8px;top:-10px;width:26px;height:22px}}' +
     /* pop-up */
     '.tmp-modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(22,22,22,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .35s ease}' +
     '.tmp-modal.on{opacity:1}' +
@@ -108,6 +117,25 @@
   };
   var WA_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 19.8l1.1-3.9A8.2 8.2 0 1 1 8.4 19z"/><path d="M9.2 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.6 1.1 1.5 2 2.6 2.6l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3 0 .6-.5.8-.6.3-1.4.4-2.2.1a8.4 8.4 0 0 1-4.6-4.6c-.3-.8-.2-1.6.2-2.5z"/></svg>';
 
+  var HAT = '<svg class="tmp-hat" viewBox="0 0 40 34"><path d="M5 25C7 13 15 4 26 4c5 0 8 4 8 9l-1 6c-1-3-3-5-5-5-6 1-10 6-12 11z" fill="#A3212A"/><path d="M26 4c4 0 7 3 8 7-2-2-5-3-8-2z" fill="#7E1820"/><rect x="1" y="23" width="25" height="8" rx="4" fill="#F7F1E8" stroke="#E2D6C6" stroke-width=".8"/><circle cx="33.5" cy="20" r="4.2" fill="#F7F1E8" stroke="#E2D6C6" stroke-width=".8"/></svg>';
+  var DEER = '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M0 22c3-5 10-7 18-6 5 0 8-2 10-6" /><path d="M28 10l4-1 2 2-3 2" /><path d="M30 8l-2-6M29 5l-3-1M32 8l2-6M33 5l3-2" />' +
+    '<path d="M0 22c0 4 6 6 16 5 4 0 7-3 9-8" /><path d="M-1 21l-3-1" />' +
+    '<g class="tmp-legs"><path d="M3 26l-4 8M7 27l1 9M17 27l4 8M21 25l6 7" /></g></g>';
+  var SLEIGH = '<svg viewBox="0 0 230 64">' +
+    '<g opacity=".55" fill="#C4A46C"><circle cx="-6" cy="44" r="1.6"/><circle cx="-18" cy="40" r="1.1"/><circle cx="-30" cy="46" r="1.3"/><circle cx="-44" cy="41" r=".9"/><circle cx="-58" cy="45" r=".8"/></g>' +
+    '<path d="M60 36C100 30 130 26 160 22M60 36C110 34 150 30 196 22" fill="none" stroke="#C4A46C" stroke-width=".9"/>' +
+    '<g transform="translate(150 12)">' + DEER + '</g>' +
+    '<g transform="translate(192 8)">' + DEER + '</g>' +
+    '<path d="M6 52h58c7 0 10-4 11-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<path d="M14 52l2-6M52 52l-2-6" stroke="currentColor" stroke-width="1.5"/>' +
+    '<path d="M12 46c-6-10-2-20 8-20h36c6 0 8 4 8 10v10z" fill="#A3212A"/>' +
+    '<path d="M12 46c-6-10-2-20 8-20h36c6 0 8 4 8 10v10z" fill="none" stroke="#C4A46C" stroke-width="1.2"/>' +
+    '<path d="M18 26c0-8 4-12 10-12s9 4 9 12z" fill="#7E1820"/>' +
+    '<path d="M36 26c1-9 6-14 11-14s8 5 8 14z" fill="#A3212A"/><circle cx="47" cy="9" r="4.6" fill="#F3D9C4"/>' +
+    '<path d="M42 7c1-6 7-8 11-4l3 6-3-1c-3-2-7-2-11-1z" fill="#A3212A"/><circle cx="57" cy="10" r="2" fill="#F7F1E8"/>' +
+    '<path d="M43 11c0 6 3 8 4 8s4-2 4-8" fill="#F7F1E8"/></svg>';
+
   function init() {
     var root = document.documentElement;
     root.classList.add('tmp-' + temporada);
@@ -144,6 +172,24 @@
         sky.appendChild(p);
       }
       document.body.appendChild(sky);
+    }
+
+    /* Navidad: gorro de Papá Noel en el logo y trineo que cruza de vez en cuando */
+    if (temporada === 'navidad') {
+      var logo = document.querySelector('.hdr .logo');
+      if (logo) {
+        var hat = document.createElement('span');
+        hat.setAttribute('aria-hidden', 'true');
+        hat.innerHTML = HAT;
+        logo.appendChild(hat.firstChild);
+      }
+      if (!reducido) {
+        var sl = document.createElement('div');
+        sl.className = 'tmp-sleigh';
+        sl.setAttribute('aria-hidden', 'true');
+        sl.innerHTML = SLEIGH;
+        document.body.appendChild(sl);
+      }
     }
 
     /* Pop-up: automático solo en la portada y una vez por visita */
