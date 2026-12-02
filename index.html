@@ -1158,7 +1158,7 @@ summary::after{flex:0 0 22px;text-align:center;line-height:1}
   let lenis=null;
   try{
     if(!RM && window.Lenis && matchMedia('(pointer:fine)').matches){
-      lenis=new Lenis({lerp:.085,smoothWheel:true});
+      lenis=new Lenis({lerp:.085,smoothWheel:true});window.belsaLenis=lenis;
       const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);
     }
   }catch(e){lenis=null}
@@ -1334,4 +1334,5 @@ summary::after{flex:0 0 22px;text-align:center;line-height:1}
   });
 })();
 </script>
+<script src="assets/temporada.js" defer></script>
 </body></html>
